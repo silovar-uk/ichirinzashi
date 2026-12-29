@@ -406,6 +406,58 @@ entries/<date>-<ローマ字>.json
 ・caution に注意点
 を入れてください。
 
+【JSONの必須条件】
+
+1つでも外れると、その語はサイトの棚に載りません。登録前に必ず1項目ずつ確認してください。
+
+・次の14キーをすべて入れる：id / date / functionTag / function / word / reading / gist / plain / swap / why / citations / examples / oneLine / caution。distance も必須
+・meaning、thoughtFunction、modernExample、note など、別名のキーで代用しない
+・distance は1〜5の整数（3.5 や "3" は不可）
+・plain は1〜6個の文字列の配列
+・swap は before / plain / after / note の4つを必ず文字列で入れる
+・citations は1〜3件の配列。各件に quote（80字以内）/ author / work / url（https://で始まる）を必ず入れる。URLを確認できない用例は使わず、別の表現に差し替える
+・citations の year は整数だけ。年が不明ならキーごと省く（null や文字列は不可）
+・examples は close / polite / essay の3つ
+・siblings を入れるなら、各件に word / reading / distance / gist / note をすべて入れる。揃わなければ siblings ごと省く
+
+【文字数の目安】（超えても載りますが、画面で読みにくくなります）
+
+・function は40字以内、gist は30字以内、swap.note は25字以内
+・functionTag は棚の名前。次の14語から選ぶ：へりくだる、恐縮する、感謝する、人を立てる、頼む、名残を惜しむ、断る、仕方なさ、少し批判する、控えめに喜ぶ、言い切らない、理由をぼかす、親愛を示す、引いて語る
+
+【swap の文】
+
+・before + plain + after と、before + 挿す語 + after の両方を声に出して読み、どちらも自然な一文になることを確認する
+・見出し語のままでは文がつながらないときは、swap.word に文中の形を書く（見出し「醸成」→ swap.word「醸成した」、見出し「〜に徴するに」→「に徴するに」）
+・swap の文に「〜」や A・B を残さない。具体的な語に置き換える
+・before や after に、見出し語をもう一度書かない
+
+形の見本（entries/2026-09-26-gaizen.json も参照）：
+
+{
+  "id": "2026-01-01-josei",
+  "date": "2026-01-01",
+  "functionTag": "引いて語る",
+  "function": "時間をかけて育ったものとして捉える",
+  "word": "醸成",
+  "reading": "じょうせい",
+  "gist": "雰囲気や信頼を徐々に作ること",
+  "distance": 2,
+  "plain": ["育んだ", "少しずつ作る"],
+  "swap": {
+    "before": "小さな協力の積み重ねが部署間の信頼を",
+    "plain": "育んだ",
+    "word": "醸成した",
+    "after": "。",
+    "note": "時間をかけた形成を示す"
+  },
+  "why": "…",
+  "citations": [{ "quote": "…", "author": "…", "work": "…", "year": 1935, "url": "https://www.aozora.gr.jp/cards/…" }],
+  "examples": { "close": "…", "polite": "…", "essay": "…" },
+  "oneLine": "…",
+  "caution": "…"
+}
+
 3表現の形式上の区別（単語系／句系／構文系）は、why または caution の中で自然に分かるようにしてください。JSONスキーマ自体には新しいキーを追加しません。
 
 ────────────

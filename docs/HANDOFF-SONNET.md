@@ -75,14 +75,14 @@ README.md
 | `id` | ○ | ファイル名から`.json`を除いた文字列。`YYYY-MM-DD-ローマ字`で、先頭の日付が`date`と一致 |
 | `date` | ○ | `YYYY-MM-DD`(日本時間) |
 | `functionTag` | ○ | 棚の名前。下記14語のどれか。それ以外は警告を出して受け入れる |
-| `function` | ○ | 今日の機能の一文(詞書として縦に出す。40字以内) |
+| `function` | ○ | 今日の機能の一文(詞書として縦に出す。40字以内。超過は警告のみ) |
 | `word` | ○ | 見出し語 |
 | `notation` | | 漢字表記。`word`と同じなら省略可 |
 | `reading` | ○ | ひらがな |
-| `gist` | ○ | 一言の意味(30字以内) |
+| `gist` | ○ | 一言の意味(30字以内。超過は警告のみ) |
 | `distance` | ○ | 時代距離。1〜5の整数 |
 | `plain` | ○ | 普通の言い方。1〜6個。下書き照合には3字以上のものだけ使う |
-| `swap` | ○ | `before`・`plain`・`after`・`note`。`before + plain + after`が普通の文、`before + word + after`が挿した文。`before`と`after`は空文字可。`note`は25字以内 |
+| `swap` | ○ | `before`・`plain`・`after`・`note`。`before + plain + after`が普通の文、`before + word + after`が挿した文。`before`と`after`は空文字可。`note`は25字以内(超過は警告のみ)。見出し語と文中の形が違うときは任意の`word`に挿す形を書く(例: 見出し`醸成`、`swap.word`は`醸成した`)。`〜`やA・Bを文に残さない |
 | `why` | ○ | それでも使う意味(1〜2文) |
 | `citations` | ○ | 1〜3件。各`quote`(80字以内)・`author`・`work`・`url`(https)は必須、`year`・`context`は任意 |
 | `examples` | ○ | `close`・`polite`・`essay`の3文 |

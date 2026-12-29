@@ -2,6 +2,7 @@ import {
   DIST_LABELS,
   addDays,
   findDraftSpots,
+  insertedWord,
   mergeRecords,
   mondayOf,
   parseDate,
@@ -129,14 +130,18 @@ function entryHTML(entry, mode) {
     : `${md(entry.date)}(${dow(entry.date)})の一輪`;
   const late = mode === 'morning' && entry.date !== today()
     ? '<p class="late">今朝の一輪は、まだ届いていません。毎朝6時半ごろに届きます。</p>' : '';
+  const lengths = [entry.swap.plain, insertedWord(entry)].map((word) => [...word].length);
+  const slotClass = `slot${Math.max(...lengths) > 9 ? ' long' : ''}`;
+  const sentenceLength = [...entry.swap.before, ...entry.swap.after].length + Math.max(...lengths);
+  const tall = sentenceLength > 52 || [...entry.function].length > 40;
   return `<article class="entry" data-id="${esc(entry.id)}">
     ${mode === 'word' ? '<a class="back" href="#/">← 戻る</a>' : ''}
     <p class="eyebrow">${eyebrow}</p>${late}
     <div class="entry-grid">
       <div class="tanzaku-wrap">
-        <figure class="tanzaku">
+        <figure class="tanzaku${tall ? ' tall' : ''}">
           <figcaption class="kotobagaki">${esc(entry.function)}</figcaption>
-          <p class="ichibun">${esc(entry.swap.before)}<span class="slot" role="button" tabindex="0" aria-pressed="${persistedOpen}">${esc(persistedOpen ? entry.word : entry.swap.plain)}</span>${esc(entry.swap.after)}</p>
+          <p class="ichibun">${esc(entry.swap.before)}<span class="${slotClass}" role="button" tabindex="0" aria-pressed="${persistedOpen}">${esc(persistedOpen ? insertedWord(entry) : entry.swap.plain)}</span>${esc(entry.swap.after)}</p>
         </figure>
         <p class="note" aria-live="polite">${persistedOpen ? esc(entry.swap.note) : ''}</p>
         ${!store.hintSeen && !persistedOpen ? '<p class="hint">点線の言葉に触れると、一輪挿せます</p>' : ''}
@@ -215,7 +220,7 @@ function reunionHTML() {
   const entry = pickReunion(visibleEntries(), store.used, today());
   if (!entry) return '';
   const days = Math.round((parseDate(today()) - parseDate(entry.date)) / 86400000);
-  return `<aside class="reunion" aria-label="再会"><p class="label">再会</p><p class="r-head"><span>${days}日前の一輪</span><a class="r-word" href="#/w/${encodeURIComponent(entry.id)}">${esc(entry.word)}</a><span>まだ出番なし</span></p><p class="r-swap">${esc(entry.swap.before)}<em>${esc(entry.word)}</em>${esc(entry.swap.after)}</p><div class="r-actions">${reunionActions(entry.id)}</div></aside>`;
+  return `<aside class="reunion" aria-label="再会"><p class="label">再会</p><p class="r-head"><span>${days}日前の一輪</span><a class="r-word" href="#/w/${encodeURIComponent(entry.id)}">${esc(entry.word)}</a><span>まだ出番なし</span></p><p class="r-swap">${esc(entry.swap.before)}<em>${esc(insertedWord(entry))}</em>${esc(entry.swap.after)}</p><div class="r-actions">${reunionActions(entry.id)}</div></aside>`;
 }
 
 function reunionActions(id) {
@@ -232,7 +237,7 @@ function weekHTML({ newestFirst = false } = {}) {
   const idle = list.filter((entry) => !isUsed(entry.id));
   const rows = list.map((entry, index) => {
     const fresh = entry.date === today() && !store.swapped[entry.id];
-    const sentence = fresh ? `${esc(entry.swap.before)}<span class="bud-word">${esc(entry.swap.plain)}</span>${esc(entry.swap.after)}` : `${esc(entry.swap.before)}<em>${esc(entry.word)}</em>${esc(entry.swap.after)}`;
+    const sentence = fresh ? `${esc(entry.swap.before)}<span class="bud-word">${esc(entry.swap.plain)}</span>${esc(entry.swap.after)}` : `${esc(entry.swap.before)}<em>${esc(insertedWord(entry))}</em>${esc(entry.swap.after)}`;
     const mark = isUsed(entry.id) ? '<span class="seal mini"><b aria-hidden="true">使</b></span><span class="sr">使った</span>' : entry.date === today() ? '<span class="tag">今朝</span>' : '<span class="tag mute">まだ出番なし</span>';
     return `<li style="--i:${index}"><a class="wrow" href="#/w/${encodeURIComponent(entry.id)}"><span class="dow">${dow(entry.date)}</span><span class="wsent">${sentence}</span><span class="wmark">${mark}</span></a></li>`;
   }).join('');
@@ -261,7 +266,7 @@ function updateResults(value) {
 
 function resultHTML({ entry, sibling }) {
   if (sibling) return `<li class="res"><div class="res-top"><a class="res-word" href="#/w/${encodeURIComponent(entry.id)}">${esc(sibling.word)}</a><span class="res-meta">時代距離 ${sibling.distance}・「${esc(entry.word)}」の日の候補</span></div><p class="res-gist">${esc(sibling.gist)}。${esc(sibling.note)}</p></li>`;
-  return `<li class="res"><div class="res-top"><a class="res-word" href="#/w/${encodeURIComponent(entry.id)}">${esc(entry.word)}</a><span class="res-meta">時代距離 ${entry.distance}・${esc(entry.functionTag)}</span></div><p class="res-gist">${esc(entry.gist)}</p><p class="res-swap">${esc(entry.swap.before)}<s>${esc(entry.swap.plain)}</s> <em>${esc(entry.word)}</em>${esc(entry.swap.after)}</p></li>`;
+  return `<li class="res"><div class="res-top"><a class="res-word" href="#/w/${encodeURIComponent(entry.id)}">${esc(entry.word)}</a><span class="res-meta">時代距離 ${entry.distance}・${esc(entry.functionTag)}</span></div><p class="res-gist">${esc(entry.gist)}</p><p class="res-swap">${esc(entry.swap.before)}<s>${esc(entry.swap.plain)}</s> <em>${esc(insertedWord(entry))}</em>${esc(entry.swap.after)}</p></li>`;
 }
 
 function draftHTML() {
@@ -269,10 +274,10 @@ function draftHTML() {
   const spot = draft.spots[draft.index];
   const before = draft.text.slice(0, spot.index);
   const after = draft.text.slice(spot.index + spot.plain.length);
-  const body = draft.done ? `${esc(before)}<em>${esc(spot.entry.word)}</em>${esc(after)}` : `${esc(before)}<mark>${esc(spot.plain)}</mark>${esc(after)}`;
+  const body = draft.done ? `${esc(before)}<em>${esc(spot.word)}</em>${esc(after)}` : `${esc(before)}<mark>${esc(spot.plain)}</mark>${esc(after)}`;
   const actions = draft.done
-    ? `<div class="spot-card"><span>一輪、挿しました。</span><button type="button" class="btn-ghost copy" data-copy="${esc(before + spot.entry.word + after)}">写す</button><button type="button" class="linkbtn" data-spot="undo">戻す</button></div>`
-    : `<div class="spot-card"><span class="spot-label">ここに一輪</span><span class="spot-swap"><s>${esc(spot.plain)}</s> → <em>${esc(spot.entry.word)}</em></span><button type="button" class="use-btn small" data-spot="insert">挿す</button>${draft.spots.length > 1 ? `<button type="button" class="linkbtn" data-spot="next">ほかの場所 (${draft.index + 1}/${draft.spots.length})</button>` : ''}</div>`;
+    ? `<div class="spot-card"><span>一輪、挿しました。</span><button type="button" class="btn-ghost copy" data-copy="${esc(before + spot.word + after)}">写す</button><button type="button" class="linkbtn" data-spot="undo">戻す</button></div>`
+    : `<div class="spot-card"><span class="spot-label">ここに一輪</span><span class="spot-swap"><s>${esc(spot.plain)}</s> → <em>${esc(spot.word)}</em></span><button type="button" class="use-btn small" data-spot="insert">挿す</button>${draft.spots.length > 1 ? `<button type="button" class="linkbtn" data-spot="next">ほかの場所 (${draft.index + 1}/${draft.spots.length})</button>` : ''}</div>`;
   return `<p class="draft-text">${body}</p>${actions}<p class="draft-why">${esc(spot.entry.word)}：${esc(spot.entry.swap.note)}</p>`;
 }
 
@@ -299,7 +304,7 @@ function toggleSwap(slot) {
   store.hintSeen = true;
   saveStore();
   const apply = () => {
-    slot.textContent = toInserted ? entry.word : entry.swap.plain;
+    slot.textContent = toInserted ? insertedWord(entry) : entry.swap.plain;
     slot.setAttribute('aria-pressed', String(toInserted));
     article.querySelector('.note').textContent = toInserted ? entry.swap.note : '';
     article.querySelector('.hint')?.remove();

@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import {
   checkCitationAgainstText,
   findDraftSpots,
+  hasPlaceholder,
+  insertedWord,
   makeTextFragment,
   normalizeQuote,
   parseAozoraMainText,
@@ -31,6 +33,25 @@ test('必須キー欠落・distance 6・idとdate不一致は落ちる', async (
   assert.equal(validateEntry(far, `${far.id}.json`).valid, false);
   const mismatch = structuredClone(base); mismatch.date = '2026-09-25';
   assert.equal(validateEntry(mismatch, `${mismatch.id}.json`).valid, false);
+});
+
+test('文字数超過は警告にとどめ、公開から外さない', async () => {
+  const entry = await example('2026-09-26-yondokoronaku.json');
+  entry.swap.note = 'あ'.repeat(26); entry.function = 'あ'.repeat(41); entry.gist = 'あ'.repeat(31);
+  const result = validateEntry(entry, `${entry.id}.json`);
+  assert.equal(result.valid, true);
+  for (const key of ['swap.note', 'function', 'gist']) assert.ok(result.warnings.some((w) => w.startsWith(`${key} は`)), key);
+});
+
+test('文へ挿す形は swap.word を優先し、記号の残りを見つける', () => {
+  assert.equal(insertedWord({ word: '醸成', swap: { word: '醸成した' } }), '醸成した');
+  assert.equal(insertedWord({ word: '夙に', swap: {} }), '夙に');
+  assert.equal(hasPlaceholder('AがAを生む'), true);
+  assert.equal(hasPlaceholder('〜に徴するに'), true);
+  assert.equal(hasPlaceholder('生成AIの利用'), false);
+  const entry = { id: 'x', date: '2026-01-01', distance: 3, word: '〜に俟つ', plain: ['にかかっている', '次第である'], swap: { plain: 'にかかっている', word: 'に俟つ' } };
+  const spots = findDraftSpots([entry], '質にかかっている。次第である。');
+  assert.deepEqual(spots.map((spot) => spot.word), ['に俟つ']);
 });
 
 test('青空文庫HTMLからルビ読みを除き、ルビ位置を残す', () => {

@@ -15,6 +15,15 @@ const isObject = (value) => !!value && typeof value === 'object' && !Array.isArr
 const isText = (value) => typeof value === 'string' && value.length > 0;
 const textLength = (value) => [...String(value ?? '')].length;
 
+// 文へ挿す形。見出し語と活用や助詞が違うときだけ swap.word で上書きする。
+export function insertedWord(entry) {
+  return entry?.swap?.word || entry?.word || '';
+}
+
+export function hasPlaceholder(word) {
+  return /[〜～]|(?<![A-Za-z])[A-C](?![A-Za-z])/.test(String(word ?? ''));
+}
+
 function validateCitation(citation, path, errors) {
   if (!isObject(citation)) {
     errors.push(`${path} はオブジェクトである必要があります`);
@@ -42,8 +51,8 @@ export function validateEntry(entry, filename = '') {
   if (filename && isText(entry.id) && filename.replace(/\.json$/, '') !== entry.id) errors.push('id とファイル名が一致していません');
 
   if (isText(entry.functionTag) && !FUNCTION_TAGS.includes(entry.functionTag)) warnings.push(`functionTag「${entry.functionTag}」は既定14語にありません`);
-  if (isText(entry.function) && textLength(entry.function) > 40) errors.push('function は40字以内です');
-  if (isText(entry.gist) && textLength(entry.gist) > 30) errors.push('gist は30字以内です');
+  if (isText(entry.function) && textLength(entry.function) > 40) warnings.push('function は40字以内です');
+  if (isText(entry.gist) && textLength(entry.gist) > 30) warnings.push('gist は30字以内です');
   if (!Number.isInteger(entry.distance) || entry.distance < 1 || entry.distance > 5) errors.push('distance は1〜5の整数です');
 
   if (!Array.isArray(entry.plain) || entry.plain.length < 1 || entry.plain.length > 6 || entry.plain.some((v) => !isText(v))) {
@@ -56,7 +65,9 @@ export function validateEntry(entry, filename = '') {
     for (const key of ['before', 'plain', 'after', 'note']) {
       if (typeof entry.swap[key] !== 'string') errors.push(`swap.${key} は文字列です`);
     }
-    if (typeof entry.swap.note === 'string' && textLength(entry.swap.note) > 25) errors.push('swap.note は25字以内です');
+    if (entry.swap.word !== undefined && !isText(entry.swap.word)) errors.push('swap.word は空でない文字列です');
+    if (hasPlaceholder(insertedWord(entry))) warnings.push('挿す語に「〜」やA・Bが残っています。swap.word に文へ入れる形を書いてください');
+    if (typeof entry.swap.note === 'string' && textLength(entry.swap.note) > 25) warnings.push('swap.note は25字以内です');
     if (typeof entry.swap.plain === 'string' && Array.isArray(entry.plain) && !entry.plain.includes(entry.swap.plain)) warnings.push('swap.plain が plain 配列に含まれていません');
   }
 
@@ -259,8 +270,10 @@ export function findDraftSpots(entries, text, used = {}) {
   for (const entry of entries) {
     for (const plain of entry.plain || []) {
       if ([...plain].length < 3) continue;
+      const word = plain === entry.swap?.plain ? insertedWord(entry) : entry.word;
+      if (hasPlaceholder(word)) continue;
       for (let index = text.indexOf(plain); index >= 0; index = text.indexOf(plain, index + plain.length)) {
-        spots.push({ entry, plain, index });
+        spots.push({ entry, plain, word, index });
       }
     }
   }
