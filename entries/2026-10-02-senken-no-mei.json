@@ -16,7 +16,8 @@
   ],
   "swap": {
     "before": "目先の結果だけでなく、",
-    "plain": "先見の明をもって",
+    "plain": "先を読む力をもって",
+    "word": "先見の明をもって",
     "after": "次に起こりうる変化まで考える。",
     "note": "単なる予想より、先を読んで現在の判断に生かす能力を強く表す"
   },
@@ -26,8 +27,8 @@
       "quote": "先見の明なきがために非ず",
       "author": "福沢諭吉",
       "work": "成学即身実業の説、学生諸氏に告ぐ",
-      "year": null,
-      "url": "https://www.aozora.gr.jp/cards/000296/",
+      "year": 1886,
+      "url": "https://www.aozora.gr.jp/cards/000296/files/49757_34169.html",
       "context": "将来を見通す判断力について述べる文脈"
     }
   ],
@@ -42,6 +43,10 @@
     {
       "label": "goo国語辞書「先見」青空文庫用例",
       "url": "https://dictionary.goo.ne.jp/word/%E5%85%88%E8%A6%8B/"
+    },
+    {
+      "label": "青空文庫『成学即身実業の説、学生諸氏に告ぐ』",
+      "url": "https://www.aozora.gr.jp/cards/000296/files/49757_34169.html"
     }
   ]
 }

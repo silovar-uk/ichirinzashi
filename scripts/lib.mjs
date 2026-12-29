@@ -150,6 +150,9 @@ export function parseAozoraMainText(html) {
       break;
     }
   }
+  // 本文中の </div> が余分な作品があり、数え上げだけでは途中で切れる。奥付があればそこまでを本文とする。
+  const colophon = source.slice(start).search(/<div\b[^>]*class=["'][^"']*\bbibliographical_information\b/i);
+  if (colophon >= 0) end = start + colophon;
   if (end < 0) throw new Error('main_text の終端が見つかりません');
   let body = source.slice(start, end);
   body = body.replace(/<rp\b[^>]*>[\s\S]*?<\/rp>/gi, '');

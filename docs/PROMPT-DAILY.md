@@ -415,7 +415,7 @@ entries/<date>-<ローマ字>.json
 ・distance は1〜5の整数（3.5 や "3" は不可）
 ・plain は1〜6個の文字列の配列
 ・swap は before / plain / after / note の4つを必ず文字列で入れる
-・citations は1〜3件の配列。各件に quote（80字以内）/ author / work / url（https://で始まる）を必ず入れる。URLを確認できない用例は使わず、別の表現に差し替える
+・citations は1〜3件の配列。各件に quote（80字以内）/ author / work / url（https://で始まる）を必ず入れる。URLを確認できない用例は使わず、別の表現に差し替える。青空文庫は作品本文のURL（cards/…/files/….html）を実際に開いて書き、トップページや作者ページ、推測したURLは入れない。引用は本文から一字も変えずに写す
 ・citations の year は整数だけ。年が不明ならキーごと省く（null や文字列は不可）
 ・examples は close / polite / essay の3つ
 ・siblings を入れるなら、各件に word / reading / distance / gist / note をすべて入れる。揃わなければ siblings ごと省く

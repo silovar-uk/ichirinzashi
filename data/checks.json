@@ -402,11 +402,6 @@
     "fragment": "%E4%BB%A3%E5%8A%A9%E3%81%A8%E4%B8%89%E5%8D%83%E4%BB%A3%E3%81%AE,%E3%81%8F%E3%81%A8%E3%81%97%E3%81%A6%E3%82%82",
     "checkedAt": "2026-09-27"
   },
-  "2026-09-27-wazawai-o-tenjite-fuku-to-nasu#c0": {
-    "quote": "これは禍を転じて福とする代りに、福を転じて禍とする",
-    "status": "missing",
-    "checkedAt": "2026-09-27"
-  },
   "2026-09-27-yochi-o-son-suru#c0": {
     "quote": "将来の増加書のために相当の余地を存し",
     "status": "ok",
@@ -434,11 +429,6 @@
     "quote": "自己を客観することのできるだけに余裕のある状態に移って行く",
     "status": "ok",
     "fragment": "%E8%87%AA%E5%B7%B1%E3%82%92%E5%AE%A2%E8%A6%B3%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AE%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%A0%E3%81%91%E3%81%AB%E4%BD%99%E8%A3%95%E3%81%AE%E3%81%82%E3%82%8B%E7%8A%B6%E6%85%8B%E3%81%AB%E7%A7%BB%E3%81%A3%E3%81%A6%E8%A1%8C%E3%81%8F",
-    "checkedAt": "2026-12-29"
-  },
-  "2026-09-28-kanka-subekarazu#c0": {
-    "quote": "一小事件も容易に看過すべからず",
-    "status": "skip",
     "checkedAt": "2026-12-29"
   },
   "2026-09-28-kien#c0": {
@@ -919,16 +909,6 @@
     "quote": "第一、本物の羊毛布さえなきをいかんせん。",
     "status": "ok",
     "fragment": "%E7%AC%AC%E4%B8%80%E3%80%81%E6%9C%AC%E7%89%A9%E3%81%AE%E7%BE%8A%E6%AF%9B%E5%B8%83%E3%81%95%E3%81%88%E3%81%AA%E3%81%8D%E3%82%92%E3%81%84%E3%81%8B%E3%82%93%E3%81%9B%E3%82%93%E3%80%82",
-    "checkedAt": "2026-12-29"
-  },
-  "2026-10-26-ikansen-constraint-2217#c1": {
-    "quote": "屈強の大人たるをいかんせん。",
-    "status": "skip",
-    "checkedAt": "2026-12-29"
-  },
-  "2026-10-26-kinshi-yori-setsudo-2217#c0": {
-    "quote": "ただこれを節するの緊要なるを知らしむるのみ。",
-    "status": "skip",
     "checkedAt": "2026-12-29"
   },
   "2026-10-26-onaji-meisho-naiyo#c0": {

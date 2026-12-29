@@ -35,6 +35,11 @@ test('必須キー欠落・distance 6・idとdate不一致は落ちる', async (
   assert.equal(validateEntry(mismatch, `${mismatch.id}.json`).valid, false);
 });
 
+test('本文中に余分な </div> があっても奥付の手前まで読む', () => {
+  const html = '<div class="main_text">前書き</div>禍を転じて福とする</div><div class="bibliographical_information">底本</div>';
+  assert.equal(parseAozoraMainText(html).text, '前書き禍を転じて福とする');
+});
+
 test('文字数超過は警告にとどめ、公開から外さない', async () => {
   const entry = await example('2026-09-26-yondokoronaku.json');
   entry.swap.note = 'あ'.repeat(26); entry.function = 'あ'.repeat(41); entry.gist = 'あ'.repeat(31);
