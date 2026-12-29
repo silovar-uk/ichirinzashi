@@ -74,7 +74,7 @@ README.md
 |---|---|---|
 | `id` | ○ | ファイル名から`.json`を除いた文字列。`YYYY-MM-DD-ローマ字`で、先頭の日付が`date`と一致 |
 | `date` | ○ | `YYYY-MM-DD`(日本時間) |
-| `functionTag` | ○ | 棚の名前。下記14語のどれか。それ以外は警告を出して受け入れる |
+| `functionTag` | ○ | 棚の名前。下記10個のどれか。それ以外は警告を出し、棚では「未分類」に入れる |
 | `function` | ○ | 今日の機能の一文(詞書として縦に出す。40字以内。超過は警告のみ) |
 | `word` | ○ | 見出し語 |
 | `notation` | | 漢字表記。`word`と同じなら省略可 |
@@ -91,7 +91,7 @@ README.md
 | `siblings` | | 0〜6件。各`word`・`reading`・`distance`・`gist`・`note`は必須、`citation`は任意(形は`citations`の1件と同じ) |
 | `refs` | | `label`と`url`の組 |
 
-`functionTag`の14語: へりくだる、恐縮する、感謝する、人を立てる、頼む、名残を惜しむ、断る、仕方なさ、少し批判する、控えめに喜ぶ、言い切らない、理由をぼかす、親愛を示す、引いて語る。
+`functionTag`の10個: 「断定を控える」、「根拠から推し量る」、「深く読み、見方を変える」、「違いと共通点を見分ける」、「重みと良し悪しを量る」、「論の弱さを突く」、「原因とつながりをたどる」、「論を運び、まとめる」、「時の流れと動きを捉える」、「考え方の型」。1棚20〜30語を目安にする。
 
 検証で落ちたファイルは索引に入れず、`invalid`に理由を残します。同じ`word`が2件あっても両方載せ、警告だけ出します。
 
@@ -133,7 +133,7 @@ README.md
 
 - `entries/*.json`を読み、5章の検証を通し、`data/checks.json`の結果を各引用へ`check: { status, fragment }`として合わせます。
 - `_site/data/index.json`を書きます。形は`{ "generatedAt": "…", "entries": [新しい順], "invalid": [{ "file": "…", "reason": "…" }] }`です。
-- `_site/data/words.json`を書きます。GPTが重複を避けるための一覧で、形は`[{ "word", "reading", "id", "date", "role": "main" | "sibling", "functionTag" }]`です(`functionTag`は`main`だけ)。
+- `_site/data/words.json`を書きます。GPTが重複を避けるための一覧で、形は`[{ "word", "reading", "id", "date", "role": "main" | "sibling" | "excluded", "functionTag" }]`です(`functionTag`は`main`だけ)。
 - `index.html`、`assets/`、`manifest.webmanifest`を`_site/`へコピーします。
 - 不備のあるファイルごとに`::warning file=entries/…::理由`を出します。不備があっても終了コードは0にし、ほかの語の公開を止めません。
 
@@ -212,7 +212,7 @@ jobs:
 ### 9.5 棚(`#/tana`)
 
 - 最上段に「ためた語 N・使った語 M」(Mは印が1つ以上ある語の数)。
-- `functionTag`ごとに、語を時代距離の順に並べます。語が多い棚から並べます。
+- `functionTag`ごとに、語を時代距離の順に並べます。棚は`FUNCTION_TAGS`の順に並べます。
 
 ### 9.6 記録と再会
 

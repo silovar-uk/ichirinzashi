@@ -1,7 +1,7 @@
 {
   "id": "2026-09-28-gaikatsu",
   "date": "2026-09-28",
-  "functionTag": "抽象度を上げる",
+  "functionTag": "違いと共通点を見分ける",
   "function": "複数の個別事実から共通項を取り出し、一つの概念へまとめる",
   "word": "概括",
   "notation": "概括",

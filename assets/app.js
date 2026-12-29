@@ -1,5 +1,6 @@
 import {
   DIST_LABELS,
+  FUNCTION_TAGS,
   addDays,
   findDraftSpots,
   insertedWord,
@@ -282,19 +283,18 @@ function draftHTML() {
 }
 
 function tanaHTML() {
-  const groups = new Map();
-  for (const entry of entries) {
-    if (!groups.has(entry.functionTag)) groups.set(entry.functionTag, []);
-    groups.get(entry.functionTag).push(entry);
-  }
-  const shelves = [...groups.entries()].sort((a,b) => b[1].length - a[1].length || b[1][0].date.localeCompare(a[1][0].date));
+  const groups = new Map(FUNCTION_TAGS.map((tag) => [tag, []]));
+  const other = [];
+  for (const entry of entries) (groups.get(entry.functionTag) ?? other).push(entry);
+  if (other.length) groups.set('未分類', other);
   const usedN = entries.filter((entry) => isUsed(entry.id)).length;
-  return `<section class="tana"><div class="tana-sum"><p><b>${entries.length}</b>ためた語</p><p class="used"><b>${usedN}</b>使った語</p></div><div class="shelves">${shelves.map(([tag, list]) => {
-    const siblings = list.flatMap((entry) => (entry.siblings || []).map((sibling) => ({ ...sibling, parent: entry.id })));
-    const stems = [...list.map((entry) => ({ word: entry.word, distance: entry.distance, id: entry.id, used: isUsed(entry.id), main: true })), ...siblings.map((sibling) => ({ word: sibling.word, distance: sibling.distance, id: sibling.parent }))].sort((a,b) => a.distance - b.distance || a.word.localeCompare(b.word, 'ja'));
-    return `<div class="shelf"><h2>${esc(tag)}<span>${list.length}語${siblings.length ? `・候補${siblings.length}` : ''}</span></h2><div class="shelf-row">${stems.map((stem) => `<a class="stem${stem.main ? '' : ' sib'}${stem.used ? ' used' : ''}" href="#/w/${encodeURIComponent(stem.id)}" title="時代距離 ${stem.distance}">${esc(stem.word)}</a>`).join('')}</div></div>`;
-  }).join('')}</div></section>`;
+  const shelves = [...groups].filter(([, list]) => list.length).map(([tag, list]) => {
+    const stems = [...list].sort((x, y) => x.distance - y.distance || x.word.localeCompare(y.word, 'ja'));
+    return `<div class="shelf"><h2>${esc(tag)}<span>${list.length}語</span></h2><div class="shelf-row">${stems.map((stem) => `<a class="stem${isUsed(stem.id) ? ' used' : ''}" href="#/w/${encodeURIComponent(stem.id)}" title="時代距離 ${stem.distance}">${esc(stem.word)}</a>`).join('')}</div></div>`;
+  }).join('');
+  return `<section class="tana"><div class="tana-sum"><p><b>${entries.length}</b>ためた語</p><p class="used"><b>${usedN}</b>使った語</p></div><div class="shelves">${shelves}</div></section>`;
 }
+
 function toggleSwap(slot) {
   const article = slot.closest('.entry');
   const entry = byId(article.dataset.id);

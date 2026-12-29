@@ -1,6 +1,15 @@
+// 棚の分類。1棚20〜30語が目安。増やすときは PROMPT-DAILY.md と HANDOFF-SONNET.md も直す。
 export const FUNCTION_TAGS = [
-  'へりくだる', '恐縮する', '感謝する', '人を立てる', '頼む', '名残を惜しむ', '断る',
-  '仕方なさ', '少し批判する', '控えめに喜ぶ', '言い切らない', '理由をぼかす', '親愛を示す', '引いて語る'
+  '断定を控える',
+  '根拠から推し量る',
+  '深く読み、見方を変える',
+  '違いと共通点を見分ける',
+  '重みと良し悪しを量る',
+  '論の弱さを突く',
+  '原因とつながりをたどる',
+  '論を運び、まとめる',
+  '時の流れと動きを捉える',
+  '考え方の型'
 ];
 
 export const DIST_LABELS = ['', '今の言葉', '文章語', '古風で自然', '文学的', '歴史的'];
@@ -50,7 +59,7 @@ export function validateEntry(entry, filename = '') {
   if (isText(entry.id) && isText(entry.date) && !entry.id.startsWith(`${entry.date}-`)) errors.push('id の先頭日付と date が一致していません');
   if (filename && isText(entry.id) && filename.replace(/\.json$/, '') !== entry.id) errors.push('id とファイル名が一致していません');
 
-  if (isText(entry.functionTag) && !FUNCTION_TAGS.includes(entry.functionTag)) warnings.push(`functionTag「${entry.functionTag}」は既定14語にありません`);
+  if (isText(entry.functionTag) && !FUNCTION_TAGS.includes(entry.functionTag)) warnings.push(`functionTag「${entry.functionTag}」は既定の棚にありません`);
   if (isText(entry.function) && textLength(entry.function) > 40) warnings.push('function は40字以内です');
   if (isText(entry.gist) && textLength(entry.gist) > 30) warnings.push('gist は30字以内です');
   if (!Number.isInteger(entry.distance) || entry.distance < 1 || entry.distance > 5) errors.push('distance は1〜5の整数です');

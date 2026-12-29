@@ -5,7 +5,7 @@
   "word": "単義性",
   "notation": "単義性",
   "reading": "たんぎせい",
-  "functionTag": "同じ条件から結果が一つに定まるかを問う",
+  "functionTag": "断定を控える",
   "function": "前提を与えたとき結論が一意に定まるか検査する。",
   "gist": "結果が一つに定まる性質。",
   "distance": 4,

@@ -107,10 +107,18 @@ async function main() {
   }
 
   entries.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  const excluded = await readJson(new URL('../data/excluded.json', import.meta.url), []);
+  const excludedWords = new Set(excluded.map(({ word }) => word));
   const words = [];
   for (const entry of entries) {
     words.push({ word: entry.word, reading: entry.reading, id: entry.id, date: entry.date, role: 'main', functionTag: entry.functionTag });
-    for (const sibling of entry.siblings || []) words.push({ word: sibling.word, reading: sibling.reading, id: entry.id, date: entry.date, role: 'sibling' });
+    for (const sibling of entry.siblings || []) if (!excludedWords.has(sibling.word)) words.push({ word: sibling.word, reading: sibling.reading, id: entry.id, date: entry.date, role: 'sibling' });
+  }
+
+  // 重複や日常語として棚から外した語。定期タスクが再登録しないように一覧へ載せる。
+  const mainWords = new Set(entries.map((entry) => entry.word));
+  for (const { word, reading } of excluded) {
+    if (!mainWords.has(word)) words.push({ word, reading, role: 'excluded' });
   }
 
   await rm(siteDir, { recursive: true, force: true });
